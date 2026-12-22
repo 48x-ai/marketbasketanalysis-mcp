@@ -19,6 +19,7 @@ import type { AddressInfo } from "node:net";
 // fetch at module load, before any hook installs the spy.
 const realFetch: typeof fetch = globalThis.fetch.bind(globalThis);
 import { createApp, scopeFromHeaders, SERVER_VERSION } from "./http.js";
+import { toolDefinitions } from "./tools/index.js";
 
 const MCP_ACCEPT = "application/json, text/event-stream";
 
@@ -140,7 +141,7 @@ describe("hosted HTTP surface", () => {
     const body = await res.json();
     expect(body.status).toBe("ok");
     expect(body.version).toBe(SERVER_VERSION);
-    expect(body.tools).toBe(19);
+    expect(body.tools).toBe(toolDefinitions.length);
   });
 
   it("answers initialize without auth", async () => {
@@ -160,11 +161,14 @@ describe("hosted HTTP surface", () => {
     expect(body.result.serverInfo.version).toBe(SERVER_VERSION);
   });
 
-  it("lists all 19 tools without auth (directory crawlers)", async () => {
+  it("lists the whole default registry without auth (directory crawlers)", async () => {
     const res = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.result.tools).toHaveLength(19);
+    // The expected count is pinned once, in src/tools/index.test.ts
+    // (against the README Tool catalog); here we only prove the HTTP
+    // surface lists the same registry.
+    expect(body.result.tools).toHaveLength(toolDefinitions.length);
     const names = body.result.tools.map((t: { name: string }) => t.name);
     expect(names).toContain("get_recommendations");
   });

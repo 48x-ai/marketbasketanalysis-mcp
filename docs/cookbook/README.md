@@ -2,11 +2,11 @@
 
 Narrative docs for every tool the [`@marketbasketanalysis/mcp`](https://www.npmjs.com/package/@marketbasketanalysis/mcp) server exposes. The schema-level descriptions live in `src/tools/<name>.ts`; these pages add example JSON-RPC calls, sample responses (typical + edge case), error patterns, and composition tips.
 
-> **What this is.** The first MCP server purpose-built for commerce intelligence. 17 tools (registered in `src/tools/index.ts`), organized into the **Basket AI agent** roles plus merchant-ops and advanced-mining groups, all backed by association rules mined from a merchant's actual Shopify / Magento / WooCommerce / BigCommerce order history. Not a generic "you might also like" guess.
+> **What this is.** The first MCP server purpose-built for commerce intelligence. Its tools (registered in `src/tools/index.ts`; the default count is in the README [Tool catalog](../../README.md#tool-catalog)) are organized into the **Basket AI agent** roles plus merchant-ops and advanced-mining groups, all backed by association rules mined from a merchant's actual Shopify / Magento / WooCommerce / BigCommerce order history. Not a generic "you might also like" guess.
 
 ## The Basket AI agents
 
-The marketing site groups the discovery, bundle, insight, and replenishment tools into four agent roles; merchant-ops and advanced-mining tools round out the 17. The grouping is purely organizational, every tool ships in every install, and any host can call any tool at any time. The groups exist so an agent author can wire up only the surface they need. The cookbook pages below cover the four core agent roles; the merchant-ops, forecasting, and mining tools are documented inline in their `src/tools/<name>.ts` descriptions and in the top-level `README.md` tool catalog.
+The marketing site groups the discovery, bundle, insight, and replenishment tools into four agent roles; merchant-ops and advanced-mining tools round out the set. The grouping is purely organizational, every tool ships in every install, and any host can call any tool at any time. The groups exist so an agent author can wire up only the surface they need. The cookbook pages below cover the four core agent roles; the merchant-ops, forecasting, and mining tools are documented inline in their `src/tools/<name>.ts` descriptions and in the top-level `README.md` tool catalog.
 
 ### Discovery Agent
 
@@ -76,7 +76,7 @@ For Claude Desktop / Claude Code, edit `~/Library/Application Support/Claude/cla
 }
 ```
 
-Restart your host. The `marketbasketanalysis` server should appear in the tools list with all 17 tools registered.
+Restart your host. The `marketbasketanalysis` server should appear in the tools list with the default tools registered. Tools marked extended in the README need `MBA_TOOLSET=full`.
 
 For Cursor, Cline, OpenAI Agent SDK, or other MCP hosts, the config file path differs but the `command + args + env` shape is identical. See your host's MCP docs.
 

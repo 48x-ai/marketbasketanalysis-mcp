@@ -2,6 +2,70 @@
 
 All notable changes to `@marketbasketanalysis/mcp`.
 
+## 0.8.0 (2026-11-12, not yet published)
+
+The default tool set is read-only.
+
+- **Breaking for hosts that call them by default:** `triage_opportunity`
+  and `mine_hui_itemsets` leave the default registry and join the
+  extended set (`MBA_TOOLSET=full`). The default registry is now
+  `get_recommendations`, `get_bundle_for_cart`, `score_cross_sell`,
+  `analyze_basket`, `get_opportunities`, `explain_opportunity`. The
+  count is stated in the README Tool catalog.
+  - `triage_opportunity` writes store data (it can archive a rule) and
+    its only guard is a `confirm` flag the model sets itself.
+  - `mine_hui_itemsets` changes no store data, but each call uploads
+    an order payload that the hosted plane stores for 24 hours, spends
+    hosted mining compute against a per-store hourly limit, and can
+    enqueue an async job. That is not read-only in effect.
+- Every tool now carries MCP tool annotations (`title`,
+  `readOnlyHint`, `destructiveHint`, `idempotentHint`,
+  `openWorldHint`). Every default tool says `readOnlyHint: true` and
+  `destructiveHint: false`; `src/tools/index.test.ts` fails if a tool
+  without them enters the default registry. The two tools that write
+  (`triage_opportunity`, `execute_weekly_plan_action`) say
+  `destructiveHint: true`.
+- Carried from the unreleased work before this entry: tools tied to a
+  switched-off product module (`get_weekly_plan`,
+  `execute_weekly_plan_action`, `find_substitutes`, `get_rationale`,
+  `propose_subscription_bundle`, `score_return_risk`,
+  `predict_reorder`, `forecast_bundle`, `get_forecast_alerts`,
+  `get_drift_alerts`, `explain_drift`) stay in the code and register
+  with `MBA_TOOLSET=full`. For a host on 0.7.1, the default
+  `tools/list` goes from the full toolset to the read-only set in one
+  step.
+- `get_opportunities` and the server instructions point at
+  `explain_opportunity` as the follow-up, not `triage_opportunity`.
+- Listing metadata: `server.json` `repository` names the public repo
+  `48x-ai/marketbasketanalysis-mcp` (0.7.1's registry entry points at
+  the private monorepo), `smithery.yaml` `github` does the same, and
+  descriptions lead with "frequently bought together and bundles,
+  ranked by profit from your own orders". API and MCP access are part
+  of the Plus plan.
+- The hosted endpoint runs without `MBA_TOOLSET`, so after its next
+  deploy it serves the read-only set only.
+
+Release steps (for a human; nothing here is published or deployed by
+this change):
+
+1. Merge to main once `scripts/ci-local.sh` is green.
+2. Confirm the version reads 0.8.0 in `package.json`, `src/index.ts`,
+   `src/http.ts`, and `server.json` (top-level `version` and
+   `packages[0].version`).
+3. In `packages/mcp`: `npm run typecheck`, `npm test`, `npm run build`.
+4. Publish to npm per `docs/RELEASE.md` (tag `mcp-v0.8.0`). Verify
+   with a cold `npx -y @marketbasketanalysis/mcp`: the startup line
+   reports the README Tool catalog count.
+5. Re-export `packages/mcp` into the public mirror
+   `48x-ai/marketbasketanalysis-mcp`, then run its
+   `publish-registry.yml` workflow so the official MCP Registry serves
+   0.8.0 with the public repository link.
+6. Build the hosted image locally, then deploy Fly app
+   `marketbasketanalysis-mcp`. Check `/healthz` (version 0.8.0, the
+   README count) and run `npm run e2e:mcp` in `tools/e2e`.
+7. Work through "Open items after 0.8.0" in `REGISTRY-SUBMISSIONS.md`
+   (Glama claim and re-scan, Smithery re-sync, registry check).
+
 ## 0.7.1 (2026-09-02)
 
 Restores the documented cold install one-liner.

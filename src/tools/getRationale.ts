@@ -26,6 +26,13 @@ const RationaleSchema = z.object({
 
 export const definition = {
   name: "get_rationale",
+  annotations: {
+    title: "Get a recommendation rationale",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   description:
     "Fetch the one-sentence rationale for why product B is recommended alongside product A. Returns a short merchandiser-grade explanation ('these are commonly bought together by customers buying X') suitable for surfacing in a recommendation tile or chat reply. Use this after get_recommendations / get_bundle_for_cart when the agent or user asks 'why are these recommended together?' or 'explain this pairing'.",
   inputSchema: {

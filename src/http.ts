@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Hosted streamable-HTTP entrypoint for the MarketBasketAnalysis MCP
- * server: the same 19-tool registry as the stdio entry (src/index.ts),
+ * server: the same tool registry as the stdio entry (src/index.ts),
  * served at POST /mcp for remote MCP clients (Smithery, claude.ai
  * custom connectors, `claude mcp add --transport http`, cursor, etc.).
  *
@@ -52,7 +52,7 @@ import {
 import { initSentry } from "./lib/sentry.js";
 import { dispatch, toolDefinitions } from "./tools/index.js";
 
-export const SERVER_VERSION = "0.7.1";
+export const SERVER_VERSION = "0.8.0";
 
 const PORT = Number(process.env.PORT ?? 8080);
 
