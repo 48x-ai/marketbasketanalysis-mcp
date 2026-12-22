@@ -7,9 +7,11 @@ copy-pasteable. There is no build step and nothing to clone.
 ## What this server is
 
 `@marketbasketanalysis/mcp` is a thin client for the MarketBasketAnalysis
-data plane. It exposes 19 tools covering product recommendations,
-substitutes, bundle building, cross-sell scoring, reorder prediction and
-merchant ops over an ecommerce store's real order history. It works
+data plane. Its default tools are read-only and cover product
+recommendations, bundle building, cross-sell scoring and ranked
+opportunities over an ecommerce store's real order history. The README
+[Tool catalog](README.md#tool-catalog) lists them and states the count
+(shown as `<N>` below). It works
 against Shopify, BigCommerce, WooCommerce, Magento and OroCommerce
 backends.
 
@@ -25,7 +27,7 @@ npx -y @marketbasketanalysis/mcp
 A correct run prints one line to stderr and then waits on stdio:
 
 ```
-[mba-mcp] started; no API key configured; 19 tools registered
+[mba-mcp] started; no API key configured; <N> tools registered
 ```
 
 Seeing that line means the install worked. The process does not exit on
@@ -57,23 +59,26 @@ Then restart the host so it picks up the new server.
 
 `MBA_API_KEY` is optional for setup and required for real data.
 
-- Without a key the server starts normally and registers all 19 tools, so
+- Without a key the server starts normally and registers the default tools, so
   a host can connect and list them. Every tool call returns a
   "no API key configured" reply instead of store data.
 - With a key the startup line names the resolved backend instead:
-  `[mba-mcp] started; apiBase=https://app.marketbasketanalysis.com; 19 tools registered`
+  `[mba-mcp] started; apiBase=https://app.marketbasketanalysis.com; <N> tools registered`
 
 The user mints a key themselves in their store's MarketBasketAnalysis
-admin, on the API keys page. Keys start with `mba_live_`. A free tier is
-available. Do not invent, guess or generate a key: if the user does not
-have one, finish the install without it and tell them where to get one.
+admin, on the API keys page. Keys start with `mba_live_`. API access is
+part of the Plus plan. The Free plan has no API access: a Free store's
+key authenticates and every data call answers HTTP 402 `tier_required`
+until the store upgrades to Plus. Do not invent, guess or generate a
+key: if the user does not have one, finish the install without it and
+tell them where to get one.
 
 ## Verifying the install
 
 1. Run `npx -y @marketbasketanalysis/mcp` and confirm the startup line
    above appears.
 2. Restart the MCP host and confirm `marketbasketanalysis` is connected
-   and lists 19 tools.
+   and lists the default tools in the README Tool catalog.
 3. If the user supplied a key, ask the agent to run a tool, for example:
    "Use marketbasketanalysis to find what customers also buy with
    product 8472918765."
@@ -97,6 +102,8 @@ Auth is the same key, sent as `Authorization: Bearer mba_live_...`.
   wrappers hide stderr.
 - Tools list but return "no API key configured": expected without a key.
   See the API key section above.
+- A tool call answers HTTP 402 `tier_required`: the store is on the Free
+  plan. API access needs the Plus plan.
 
 ## Links
 
