@@ -36,6 +36,13 @@ const HuiResponseSchema = z.object({
 
 export const definition = {
   name: "mine_hui_itemsets",
+  annotations: {
+    title: "Mine high-utility itemsets",
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
   description:
     "Run high-utility itemset (HUI) mining on a caller-supplied payload of orders + per-line unit_profit. Returns top-K itemsets ranked by aggregate utility (sum of profit across all occurrences). Use this when an agent needs to evaluate which item combinations drive the most profit (not just frequency) for a specific time window or product subset. Plus or Enterprise tier required on the merchant account.",
   inputSchema: {

@@ -108,7 +108,8 @@ curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=marketbasket
 
 # cold npx from OUTSIDE the repo
 cd ~ && npx -y @marketbasketanalysis/mcp
-# expect: [mba-mcp] started; no API key configured; 19 tools registered
+# expect: [mba-mcp] started; no API key configured; <N> tools registered
+# (<N> is the default count in the README Tool catalog)
 ```
 
 ### 6. Announce

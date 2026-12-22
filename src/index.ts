@@ -9,7 +9,10 @@
  * src/http.ts (bin: mba-mcp-http; production:
  * https://mcp.marketbasketanalysis.com/mcp).
  *
- * Tools exposed (v0.7):
+ * Tools in the code (v0.8). The DEFAULT registry is the read-only
+ * core set; tools that write, start a hosted job, or belong to a
+ * switched-off product module register only with MBA_TOOLSET=full. See src/tools/index.ts and the README
+ * "Tool catalog" (the one place the default count is stated):
  *   Discovery:
  *     - get_recommendations     → complements for a single product
  *     - find_substitutes        → replacement options for a product
@@ -25,16 +28,16 @@
  *     - predict_reorder         → B2B reorder cadence prediction
  *     - forecast_bundle         → Holt-Winters bundle forecast
  *   Merchant ops:
- *     - get_weekly_plan         → ranked actions for the week
- *     - execute_weekly_plan_action → dispatch a specific action
+ *     - get_weekly_plan         → ranked actions for the week (full set)
+ *     - execute_weekly_plan_action → dispatch a specific action (full set)
  *     - get_opportunities       → mined opportunities, ranked
  *     - explain_opportunity     → stats + templated "why" for one op
- *     - triage_opportunity      → pause/activate/archive an op
+ *     - triage_opportunity      → pause/activate/archive an op (full set)
  *     - get_drift_alerts        → rules that have drifted
  *     - explain_drift           → stats + templated "why" for one alert
  *     - get_forecast_alerts     → bundles at risk of stockout
  *   Advanced mining:
- *     - mine_hui_itemsets       → high-utility itemset mining
+ *     - mine_hui_itemsets       → high-utility itemset mining (full set)
  *
  * Setup:
  *   1. Mint an API key in the MBA admin (Shopify app → API keys,
@@ -56,7 +59,7 @@
  *      }
  *
  *   3. Restart your MCP host. The "marketbasketanalysis" server
- *      should appear in the tools list with all 19 tools.
+ *      should appear in the tools list with the default tools.
  */
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -84,7 +87,7 @@ initSentry();
 const server = new Server(
   {
     name: "marketbasketanalysis",
-    version: "0.7.1",
+    version: "0.8.0",
   },
   {
     capabilities: {
@@ -94,12 +97,13 @@ const server = new Server(
       "MarketBasketAnalysis exposes a merchant's own mined order-history " +
       "affinities: every confidence, lift, and support value is computed from " +
       "THIS merchant's orders, not a generic model, so recommendations are " +
-      "explainable and store-specific. Discovery tools (get_recommendations, " +
-      "find_substitutes, get_bundle_for_cart) work on all five platforms. The " +
-      "merchant-ops tools (get_opportunities, triage_opportunity, " +
-      "get_weekly_plan, drift and forecast alerts) are BigCommerce today and " +
-      "return a clear not-available message elsewhere; call get_opportunities " +
-      "before triage_opportunity.",
+      "explainable and store-specific. The default tools are read-only: " +
+      "none of them changes store data. Discovery tools (get_recommendations, " +
+      "get_bundle_for_cart) work on all five platforms. The " +
+      "opportunity tools (get_opportunities, explain_opportunity) " +
+      "read the ranked list and its evidence; get_opportunities is " +
+      "BigCommerce today and returns a clear not-available message " +
+      "elsewhere. Call get_opportunities before explain_opportunity.",
   },
 );
 

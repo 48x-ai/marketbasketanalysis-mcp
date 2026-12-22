@@ -4,8 +4,9 @@
  *
  * Opportunities are mining-job outputs scored by revenue-weighted
  * support * confidence * lift, with status (proposed / active /
- * paused / archived). The agent surfaces these so a merchant can
- * triage from chat without opening the admin grid.
+ * paused / archived). Read-only: the agent surfaces these so a
+ * merchant sees the ranked list from chat. Acting on one happens in
+ * the admin (or through triage_opportunity in the extended set).
  */
 
 import {
@@ -38,8 +39,15 @@ const OpportunitiesResponseSchema = z.object({
 
 export const definition = {
   name: "get_opportunities",
+  annotations: {
+    title: "List ranked opportunities",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   description:
-    "List the merchant's ranked bundle / cross-sell opportunities mined from order history, with support / confidence / lift / revenue-weighted score. Use this when a merchant asks 'what are my top opportunities?', 'show me the best bundles I haven't published yet', or 'what should I prioritize?'. Pair with triage_opportunity to act on a specific one. Merchant-ops surface: BigCommerce today; on other platforms merchants manage this from the admin, and the tool returns a clear not-available message.",
+    "List the merchant's ranked bundle / cross-sell opportunities mined from order history, with support / confidence / lift / revenue-weighted score. Use this when a merchant asks 'what are my top opportunities?', 'show me the best bundles I haven't published yet', or 'what should I prioritize?'. Read-only. Pair with explain_opportunity for the evidence behind a specific one. Merchant-ops surface: BigCommerce today; on other platforms merchants manage this from the admin, and the tool returns a clear not-available message.",
   inputSchema: {
     type: "object" as const,
     properties: {

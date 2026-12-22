@@ -27,6 +27,13 @@ const ExecuteResponseSchema = z.object({
 
 export const definition = {
   name: "execute_weekly_plan_action",
+  annotations: {
+    title: "Run a weekly plan action",
+    readOnlyHint: false,
+    destructiveHint: true,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
   description:
     "Execute a specific action from the merchant's weekly plan (publish bundle, run mining job, archive rule, etc.). Idempotent by action_id, safe to retry. Use this AFTER the merchant has confirmed which action from get_weekly_plan they want to run; do not call preemptively. Merchant-ops surface: BigCommerce today; on other platforms merchants manage this from the admin, and the tool returns a clear not-available message.",
   inputSchema: {

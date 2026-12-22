@@ -23,6 +23,13 @@ import { computeBasketCohesion } from "../lib/cohesion.js";
 
 export const definition = {
   name: "analyze_basket",
+  annotations: {
+    title: "Analyze basket cohesion",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   description:
     "Run market-basket analysis on a proposed basket / bundle to score its cohesion. Given 2+ products, returns a cohesion score 0..1 representing how strongly they bind together (their affinity) in the merchant's order data. Use this to vet a proposed bundle BEFORE recommending it, so agents can avoid suggesting bundles that look plausible but have no statistical signal. Also useful for 'is this a good bundle?', 'analyze this basket', or 'do these products go together?' questions.",
   inputSchema: {
